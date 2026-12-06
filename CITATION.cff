@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite this preprint using the following information.
+type: generic
+title: "Product measurements characterize the Scrooge ensemble"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: 2026-12-06
+url: "https://ghoulrabbit.github.io/gap-product-measurements/"
+repository-code: "https://github.com/GhoulRabbit/gap-product-measurements"

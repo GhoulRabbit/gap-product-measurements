@@ -1,0 +1,142 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}\newcommand{\GAP}{\operatorname{GAP}}
+\newcommand{\BL}{d_{\mathrm{BL}}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}\newcommand{\nuu}{\nu}
+\hypersetup{pdftitle={Product measurements characterize the Scrooge ensemble},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Product measurements characterize the Scrooge ensemble\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+6 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We address the restricted-basis and stability questions for the heredity characterization of the Gaussian adjusted projected law. A single local Fourier basis, measured separately on every bath copy, determines the law on each separable complex Hilbert space. Uniform defects $b,c,h$ in the barycentre, unitary covariance and heredity give the dimension-independent bound $h+3c+3\sqrt b+b$ in bounded-Lipschitz distance. We prove a finite-copy estimate and characterize which fixed local bases work in finite dimension under invariance within occupation sectors. The criterion is connectivity of a finite graph. Measuring in the energy basis leaves an explicit alternative ensemble.
+
+\section{A bath measured one copy at a time}
+Suppose a density operator $\rho$ has three distinct eigenvalues. One ensemble prepares an eigenvector, assigning to it the corresponding eigenvalue and a uniform phase. A second draws a centred circular complex Gaussian $G_\rho$ of covariance $\rho$, weights each draw by $\|G_\rho\|^2$ and returns its direction. Both preparations have barycentre $\rho$. Which measurement on a product of systems distinguishes these prescriptions as candidate equilibrium laws?
+
+Write $\GAP(\rho)$ for the second law, also called the Scrooge ensemble. Goldstein, Lebowitz, Tumulka and Zanghì \cite[Sec.~6.2]{gl} proposed to characterize it by its barycentre, covariance under unitaries and heredity under every orthonormal measurement of the environment. Their uniqueness argument assumed regularity in $\rho$. Gu subsequently reported a proof without regularity, averaging over complete bath bases \cite{gu}. The catalogue entry F20 asks whether product bases suffice and asks for stability under simultaneous errors in the axioms \cite{catalogue}. These two questions concern the measurement and its accuracy. We treat them together.
+
+If $v$ is a unit vector on $H\otimes E$ and $(u_y)$ is an orthonormal basis of $E$, write $v_y=(I\otimes\langle u_y|)v$. The measured law of a random $v$ is given on test functions by
+\[
+      \mathcal M(\nu)f=\EE_{\nu}\sum_y \|v_y\|^2 f(v_y/\|v_y\|).
+\]
+A zero summand is assigned value zero. All sphere metrics below are Hilbert norm distances, so global phase is retained. For finite measures write $\BL$ for the supremum of the absolute integral difference over real $f$ with $\|f\|_\infty\le1$ and Lipschitz constant at most one. The barycentre of $\nu$ is $B(\nu)=\EE_\nu|v\rangle\langle v|$.
+
+Fix a finite list of $d$ positive eigenvalues of $\rho$, with corresponding orthonormal vectors $e_i$. Write $P$ for their span projection, $s=\tr P\rho$, $\tau=1-s$, and $\sigma=P\rho P/s$ on $PH$. Write $\lambda_i$ for the eigenvalues of $\sigma$. For $n\ge2$ use the target and bath
+\[
+       \Omega=\rho\otimes\sigma^{\otimes(n-1)},\qquad E=(PH)^{\otimes(n-1)}.
+\]
+On each bath copy measure the same discrete Fourier basis of $(e_i)$. Thus every bath basis vector has coefficient modulus $d^{-(n-1)/2}$ in the word basis. On $(PH)^{\otimes n}$ the occupation space $H_t$ is spanned by words with $t_i$ occurrences of $i$, where $\sum_i t_i=n$. Set
+\[
+ D_t=\dim H_t=\frac{n!}{\prod_i t_i!},\quad
+ p_t=D_t\prod_i\lambda_i^{t_i},\qquad A_n=\sum_t p_t/D_t .
+\]
+Every unitary acting separately on the $H_t$ and identically on their orthogonal complement commutes with $\Omega$. Denote this compact group by $K$.
+
+\begin{theorem}\label{thm:main}
+Let $\nu$ be any preparation on the unit sphere of $H\otimes E$ and $\mu$ a proposed one-site law. Suppose
+\[
+ \tfrac12\|B(\nu)-\Omega\|_1\le b,\quad
+ \sup_{U\in K}\BL(U_*\nu,\nu)\le c,\quad
+ \BL(\mu,\mathcal M(\nu))\le h .
+\]
+For $d\ge2$,
+\begin{align*}
+ \BL(\mu,\GAP(\rho))\ \le\ &h+3c+b+3\sqrt{\tau+b}+3\sqrt{\tau}\\
+ &+3\sqrt{s}\left(\sqrt{A_n}+\sqrt{(d-1)/n}\right).
+\end{align*}
+For $d=1$ the same bound holds with the second line deleted. If the tests hold with uniform defects for all cutoffs and unbounded $n$ at each cutoff, then on every separable $H$,
+\[
+                    \BL(\mu,\GAP(\rho))\le h+3c+b+3\sqrt b .
+\]
+In particular, exact axioms on these tests characterize the sphere law using one product basis for each chosen bath.
+\end{theorem}
+
+There is no assumption on how the preparations at different $\Omega$ depend on one another. A covariant assignment with its prescribed barycentres satisfies the first two tests with zero defects. The GAP family itself has the required heredity by \cite[Property 3]{gl}. Only countably many baths are needed for a given $\rho$.
+
+\section{From occupation weights to a Gaussian}
+For a sphere test $f$, put $F(x)=\|x\|^2 f(x/\|x\|)$, with $F(0)=0$. If $r=\|x\|\ge s'=\|z\|>0$, then $\|x-z\|^2=(r-s')^2+rs'\|x/r-z/s'\|^2$. It follows that
+\[
+ |F(x)-F(z)|\le (r+s'+\min(r,s'))\|x-z\|
+             \le \tfrac32(r+s')\|x-z\|.
+\]
+Thus two coupled random vectors with second moments at most one give expectations of $F$ differing by at most $3(\EE\|x-z\|^2)^{1/2}$. Applied to the outcome vectors and summed by Cauchy--Schwarz, the same calculation gives Lipschitz constant at most three for $v\mapsto\sum_y F(v_y)$ on the unit sphere. Haar averaging $\nu$ over $K$ changes its measured law by at most $3c$. In the remainder of the proof use this averaged law.
+
+Set $R_t=\|\operatorname{proj}_{H_t}v\|^2$ and $p'_t=\EE R_t$. Conditional on the sector norms, the good-sector directions can be sampled as independent complex Haar unit vectors. This follows by applying independent Haar unitaries to a preliminary draw, including when some norms vanish. The target masses are $sp_t$ on the sectors and $\tau$ on the complement. Measurement of these projections contracts trace distance, and averaging preserves their masses. Hence
+\[
+ m=\sum_t\min(p'_t,sp_t)\le s,\qquad s-m\le b .
+\]
+Take $a_t^2=\min(1,sp_t/p'_t)$ when $p'_t>0$ and zero otherwise. Discard the complement and multiply the $t$ component by $a_t$. Denote its new squared norm by $R'_t=a_t^2R_t$, and put $S=\sum_t R'_t$. We have $\EE S=m$, $\EE R'_t\le sp_t$. The expected squared norm removed in this operation, meaning the norm squared of the difference of the vectors, is at most $1-m\le\tau+b$, since $(1-a_t)^2\le1-a_t^2$.
+
+To compute the measured law choose an outcome $y$ uniformly and multiply its unnormalized output by $\sqrt{\dim E}$. The expectation of $F$ of this vector is exactly the Born-weighted expectation. Parseval shows that the preceding removal costs at most $3\sqrt{\tau+b}$. For fixed $y$, the scaled contraction $M_t$ on a sector has orthogonal rows, whose squared norms are
+\[
+                         D_t\,t_i/n,\qquad 1\le i\le d.
+\]
+Indeed there are $D_t t_i/n$ words of type $t$ starting in $i$, all measured coefficients have the same modulus, and different first letters have disjoint supports. In particular $\EE\|M_t u\|^2=1$ for a uniform unit vector $u$ of the sector.
+
+Replace each such $u$ by $g/\sqrt{D_t}$ with $g$ a standard complex Gaussian, coupled by $u=g/\|g\|$. Its radius is independent of its direction and $\|g\|^2$ has mean and variance $D_t$. Therefore
+\[
+ \EE(1-\|g\|/\sqrt{D_t})^2
+ \le \EE(1-\|g\|^2/D_t)^2=1/D_t .
+\]
+The sector errors have conditional mean zero and are independent given the weights. Adding their squared norms bounds the mean-square replacement error by $s A_n$. The resulting Gaussian, conditional on the weights and $y$, has diagonal covariance $q_i=\sum_t R'_t t_i/n$. Use the same standard Gaussian coordinates to compare it with a Gaussian of covariance $S\sigma$. At $S>0$, Jensen's inequality with weights $R'_t/S$ gives
+\begin{align*}
+ \sum_i(\sqrt{q_i}-\sqrt{S\lambda_i})^2
+ &\le \sum_i\frac{(q_i-S\lambda_i)^2}{S\lambda_i}\\
+ &\le \sum_t R'_t \sum_i\frac{(t_i/n-\lambda_i)^2}{\lambda_i}.
+\end{align*}
+Both sides vanish at $S=0$. The multinomial variances under $p_t$ give expectation at most $s(d-1)/n$ for the last sum. The Born-weighted expectation of the comparator equals $m\,\GAP(\sigma)f$, since its independent Gaussian direction experiment is scaled by $\sqrt S$. For $d=1$, Haar phase already gives this identity immediately after thinning.
+
+Finally $m\,\GAP(\sigma)$ differs from $s\,\GAP(\sigma)$ on a bounded test by at most $b$. Couple $G_\rho$ to its orthogonal projection $PG_\rho$. The omitted Gaussian has second moment $\tau$ and the Born-weighted projection gives $s\,\GAP(\sigma)$. This accounts for the final $3\sqrt\tau$. For fixed $d\ge2$, every type using two or more letters has $D_t\ge n$ and the remaining types have total probability $\sum_i\lambda_i^n$. Thus $A_n\le1/n+\sum_i\lambda_i^n\to0$. Send $n$ to infinity first, then increase the cutoff until $\tau\to0$. This proves Theorem~\ref{thm:main}.
+
+\section{Which local bases erase the occupation record?}
+Assume now $H=\mathbb C^d$ and all $\lambda_i>0$. Fix a local orthonormal basis $(u_a)$ and write $M_{ai}=|\langle u_a,e_i\rangle|^2$. Join distinct letters $i,j$ when $M_{ai}M_{aj}>0$ for some $a$. A Fourier basis joins every pair. At the opposite extreme an eigenbasis has no edges.
+
+\begin{theorem}\label{thm:graph}
+The following are equivalent.
+\begin{enumerate}
+\item The letter graph is connected.
+\item For every sequence of laws $\nu_n$ with barycentre $\rho^{\otimes n}$ invariant under the type-block unitaries, measuring all $n-1$ bath sites in this fixed basis gives laws converging in $\BL$ to $\GAP(\rho)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Draw independent letters with probabilities $\lambda_i$ and send each bath letter through the channel $M$. Write $y$ for the bath outputs, $w_y$ for their probability, and $L_i(t\mid y)$ for the probability that the total type is $t$ when the first letter is set to $i$. If $C_{ti}(y)$ is the squared norm of row $i$ of the unscaled contraction on $H_t$, direct summation of the word probabilities gives
+\[
+               p_t\,C_{ti}(y)/(D_t w_y)=\lambda_i L_i(t\mid y).
+\]
+Sample $y$ with probabilities $w_y$ and scale its contraction by $w_y^{-1/2}$. This again computes the Born-weighted expectation. Given type masses $R_t$, replace independent Haar directions by Gaussians exactly as above. Averaged over $y$, the mean-square error is at most $A_n$, since $\sum_{y,i}C_{ti}(y)=D_t$. The conditional covariance of the Gaussian is diagonal with entries
+\[
+ q_i=\sum_t R_t C_{ti}(y)/(D_t w_y),\qquad S_y=\sum_i q_i,\qquad \EE S_y=1 .
+\]
+Orthogonality of the rows follows from their first letters. Couple to a Gaussian of covariance $S_y\rho$, whose Born-weighted law averaged over $y,R$ is $\GAP(\rho)$. The squared coupling error is bounded by $\sum_i|q_i-S_y\lambda_i|$. By the row identity, the triangle inequality and $\EE R_t=p_t$, its expectation is at most
+\[
+ \sum_{i,j}\lambda_i\lambda_j\,\EE_y
+                  \sum_t |L_i(t\mid y)-L_j(t\mid y)|.
+\]
+
+For adjacent $i,j$, fix a row $a$ witnessing adjacency. Conditional on the outputs, all bath letters remain independent. On each occurrence of $a$ the posterior gives positive probabilities $\pi_i,\pi_j$ to the two letters. Split off a uniform choice between them with probability $\eta=2\min(\pi_i,\pi_j)>0$. Given the indicators of these choices and the other letters, the remaining histogram is a translate of $B e_i+(k-B)e_j$, with $B$ binomial $(k,1/2)$. Its total variation distance from its translate by $e_i-e_j$ equals $2^{-k}\binom{k}{\lfloor k/2\rfloor}$ by unimodality and telescoping. Unconditionally $k$ is binomial with $n-1$ trials and fixed success probability $\eta\sum_\ell\lambda_\ell M_{a\ell}>0$. This bound tends to zero in expectation. Convexity of total variation gives the asserted convergence for the conditional histograms after averaging over $y$. A path in the letter graph gives it for every pair. The lifted-test estimate now proves (2).
+
+If the graph is disconnected, prepare a uniform sector vector after picking $t$ with probability $p_t$. This ensemble has the stated symmetry and barycentre. Each bath outcome identifies the connected component of its letter, since the nonzero entries of a row lie in a single component. Subtract the component counts of the observed bath from those of $t$. The one remaining count identifies a single component supporting the output vector. The finite union of the corresponding unit spheres is closed and has zero GAP probability, since a nondegenerate Gaussian almost surely has nonzero projection onto every component. Distance to this union, truncated at one, separates all the measured laws from GAP.
+\end{proof}
+
+Even under full covariance, testing only in energy eigenbases is insufficient. Given any trace-class density operator, choose a positive eigenspace with probability equal to its dimension times its eigenvalue, then draw uniformly on its unit sphere. For a product density, fixing a sampled product eigenvalue $\gamma$ and a measured environment eigenvalue $\beta>0$ forces the output into the system eigenspace of $\gamma/\beta$. Invariance under unitaries on that eigenspace gives its uniform direction; the barycentre gives the correct weights. This prescription therefore passes every eigenbasis test and differs from GAP for a state with two distinct positive eigenvalues.
+
+\paragraph{Contributions.} Zirun Nie selected the research objective and publication scope. Astra developed the occupation-sector coupling, the fixed-basis criterion and the proofs, and assisted in preparing the manuscript.
+\begin{thebibliography}{9}
+\bibitem{gl} S. Goldstein, J. L. Lebowitz, R. Tumulka and N. Zanghì, On the distribution of the wave function for systems in thermal equilibrium, \emph{J. Stat. Phys.} 125 (2006), 1193--1221, especially Sec.~6.2. \href{https://arxiv.org/abs/quant-ph/0309021}{arXiv:quant-ph/0309021}.
+\bibitem{gu} J. Gu, \emph{Haar information potential and GAP heredity on separable Hilbert spaces}, November 2026, v1.3.0 and v1.4.0. The catalogue submissions were withdrawn on 4 December. The recorded statement and the description of the Haar-bath averaging argument are preserved in the \href{https://github.com/jpbruneton/open_quantum_problems/blob/9c62ab0/docs/reviews/2026-11-30-literature-update.md}{dated catalogue review}.
+\bibitem{catalogue} J.-P. Bruneton, ed., \emph{Open Quantum Problems}, \href{https://openquantumproblems.com/p/F20}{F20, Uniqueness of the GAP measure as a hereditary covariant family}, restricted environment bases and quantitative stability, consulted 6 December 2026.
+\bibitem{tumulka} R. Tumulka, Thermal equilibrium distribution in infinite-dimensional Hilbert spaces, \emph{Rep. Math. Phys.} 86 (2020), 303--313. \href{https://arxiv.org/abs/2004.14226}{arXiv:2004.14226}.
+\end{thebibliography}
+\end{document}

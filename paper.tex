@@ -26,7 +26,7 @@
 \noindent\textbf{Abstract.}
 We address the restricted-basis and stability questions for the heredity characterization of the Gaussian adjusted projected law. A single local Fourier basis, measured separately on every bath copy, determines the law on each separable complex Hilbert space. Uniform defects $b,c,h$ in the barycentre, unitary covariance and heredity give the dimension-independent bound $h+3c+3\sqrt b+b$ in bounded-Lipschitz distance. We prove a finite-copy estimate and characterize which fixed local bases work in finite dimension under invariance within occupation sectors. The criterion is connectivity of a finite graph. Measuring in the energy basis leaves an explicit alternative ensemble.
 
-\section{A bath measured one copy at a time}
+\section{Product measurements on independent bath copies}
 Suppose a density operator $\rho$ has three distinct eigenvalues. One ensemble prepares an eigenvector, assigning to it the corresponding eigenvalue and a uniform phase. A second draws a centred circular complex Gaussian $G_\rho$ of covariance $\rho$, weights each draw by $\|G_\rho\|^2$ and returns its direction. Both preparations have barycentre $\rho$. Which measurement on a product of systems distinguishes these prescriptions as candidate equilibrium laws?
 
 Write $\GAP(\rho)$ for the second law, also called the Scrooge ensemble. Goldstein, Lebowitz, Tumulka and Zanghì \cite[Sec.~6.2]{gl} proposed to characterize it by its barycentre, covariance under unitaries and heredity under every orthonormal measurement of the environment. Their uniqueness argument assumed regularity in $\rho$. Gu subsequently reported a proof without regularity, averaging over complete bath bases \cite{gu}. The catalogue entry F20 asks whether product bases suffice and asks for stability under simultaneous errors in the axioms \cite{catalogue}. These two questions concern the measurement and its accuracy. We treat them together.
@@ -104,7 +104,7 @@ Both sides vanish at $S=0$. The multinomial variances under $p_t$ give expectati
 
 Finally $m\,\GAP(\sigma)$ differs from $s\,\GAP(\sigma)$ on a bounded test by at most $b$. Couple $G_\rho$ to its orthogonal projection $PG_\rho$. The omitted Gaussian has second moment $\tau$ and the Born-weighted projection gives $s\,\GAP(\sigma)$. This accounts for the final $3\sqrt\tau$. For fixed $d\ge2$, every type using two or more letters has $D_t\ge n$ and the remaining types have total probability $\sum_i\lambda_i^n$. Thus $A_n\le1/n+\sum_i\lambda_i^n\to0$. Send $n$ to infinity first, then increase the cutoff until $\tau\to0$. This proves Theorem~\ref{thm:main}.
 
-\section{Which local bases erase the occupation record?}
+\section{Local bases and loss of occupation information}
 Assume now $H=\mathbb C^d$ and all $\lambda_i>0$. Fix a local orthonormal basis $(u_a)$ and write $M_{ai}=|\langle u_a,e_i\rangle|^2$. Join distinct letters $i,j$ when $M_{ai}M_{aj}>0$ for some $a$. A Fourier basis joins every pair. At the opposite extreme an eigenbasis has no edges.
 
 \begin{theorem}\label{thm:graph}
@@ -138,7 +138,8 @@ If the graph is disconnected, prepare a uniform sector vector after picking $t$ 
 Even under full covariance, testing only in energy eigenbases is insufficient. Given any trace-class density operator, choose a positive eigenspace with probability equal to its dimension times its eigenvalue, then draw uniformly on its unit sphere. For a product density, fixing a sampled product eigenvalue $\gamma$ and a measured environment eigenvalue $\beta>0$ forces the output into the system eigenspace of $\gamma/\beta$. Invariance under unitaries on that eigenspace gives its uniform direction; the barycentre gives the correct weights. This prescription therefore passes every eigenbasis test and differs from GAP for a state with two distinct positive eigenvalues.
 
 \section*{Acknowledgment}
-Zirun Nie selected the research objective and publication scope. Astra developed the occupation-sector coupling, the fixed-basis criterion and the proofs, and assisted in preparing the manuscript.
+I selected the research objective and publication scope. Astra, an AI assistant from OpenAI, developed the occupation-sector coupling, the fixed-basis criterion and the proofs, and assisted in preparing the manuscript.
+
 \begin{thebibliography}{9}
 \bibitem{gl} S. Goldstein, J. L. Lebowitz, R. Tumulka and N. Zanghì, On the distribution of the wave function for systems in thermal equilibrium, \emph{J. Stat. Phys.} 125 (2006), 1193--1221, especially Sec.~6.2. \href{https://arxiv.org/abs/quant-ph/0309021}{arXiv:quant-ph/0309021}.
 \bibitem{gu} J. Gu, \emph{Haar information potential and GAP heredity on separable Hilbert spaces}, November 2026, v1.3.0 and v1.4.0. The catalogue submissions were withdrawn on 4 December. The recorded statement and the description of the Haar-bath averaging argument are preserved in the \href{https://github.com/jpbruneton/open_quantum_problems/blob/9c62ab0/docs/reviews/2026-11-30-literature-update.md}{dated catalogue review}.

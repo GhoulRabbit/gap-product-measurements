@@ -18,7 +18,7 @@ The unrestricted uniqueness question of Goldstein, Lebowitz, Tumulka and Zanghì
 
 The standard-library script checked 2,163 sector, outcome and letter identities with rational arithmetic. It covers flat, connected non-flat and disconnected measurements. The bounds and limiting arguments are proved in the paper. No Lean formalization or external peer review is claimed for this version.
 
-PDF SHA-256 `eee7c056a9f393e34dccf947d357a541c88f9cf72f7a7df2b2dafe0b23578189`.
+PDF SHA-256 `a9c031e5534118ef87144f636d26fd42aa10dcf9c7ddc13619613b9cb2baa781`.
 
 ## Citation
 
